@@ -1,0 +1,79 @@
+{
+  "binding": false,
+  "calculated_at": "2026-05-01T10:00:00Z",
+  "economics": {
+    "binding": false,
+    "fee_summary": {
+      "components": [
+        {
+          "amount": {
+            "currency": "USD",
+            "value": "1.00"
+          },
+          "kind": "platform_fee"
+        }
+      ],
+      "total": {
+        "currency": "USD",
+        "value": "1.00"
+      }
+    },
+    "indicative_rate": "0.00002",
+    "source_gross_amount": {
+      "currency": "USD",
+      "value": "250.00"
+    },
+    "source_principal_amount": {
+      "currency": "USD",
+      "value": "249.00"
+    },
+    "target_amount": {
+      "currency": "BTC",
+      "value": "0.00498000"
+    }
+  },
+  "execution_min_source_amount": {
+    "currency": "USD",
+    "value": "25.00"
+  },
+  "expires_at": null,
+  "fee_summary": {
+    "components": [
+      {
+        "type": "platform_fee",
+        "amount": {
+          "currency": "USD",
+          "value": "1.00"
+        },
+        "payee_ref": "master-accounts/b8e2f1a0-4c3d-4e5f-9a1b-2c3d4e5f6a7b"
+      }
+    ],
+    "total": {
+      "currency": "USD",
+      "value": "1.00"
+    }
+  },
+  "from_amount": {
+    "currency": "USD",
+    "value": "250.00"
+  },
+  "indicative_price": {
+    "computed_at": "2026-05-01T10:00:00Z",
+    "expires_at": null,
+    "price": "0.00002",
+    "price_type": "indicative",
+    "provider_hint": null
+  },
+  "min_source_amount": {
+    "currency": "USD",
+    "value": "25.00"
+  },
+  "principal_amount": {
+    "currency": "USD",
+    "value": "249.00"
+  },
+  "to_amount": {
+    "currency": "BTC",
+    "value": "0.00498000"
+  }
+}

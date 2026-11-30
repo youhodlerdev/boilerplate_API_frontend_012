@@ -1,0 +1,32 @@
+# A separate free ProjectSpodOne web service. Supply the connection string for
+# its isolated logical database/user on the existing free Postgres instance.
+# Render allows one free Postgres instance per workspace; do not create another
+# physical database or upgrade plans implicitly. Blueprint Auto Sync stays off.
+services:
+  - type: web
+    name: b2b2x-client-gen-1
+    runtime: node
+    branch: main
+    autoDeployTrigger: commit
+    region: frankfurt
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm run db:migrate && npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: B2B2X_ENABLED
+        sync: false
+      - key: B2B2X_BASE_URL
+        value: https://b2b2x-sandbox.youhodler.com/api
+      - key: B2B2X_FEDERATION_AUDIENCE
+        value: enterprises/265297d0-ec14-4d8e-befd-530d80097939
+      - key: IDP_CLIENT_ID
+        value: projectspodone-wallet
+      - key: DATABASE_URL
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: IDP_KEY_ENCRYPTION_SECRET
+        generateValue: true

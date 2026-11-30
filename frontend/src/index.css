@@ -1,0 +1,173 @@
+/*
+ * Cascade order. Tailwind utilities, and the ui/ primitives built from them, always win over
+ * the few component rules in ui/*.css (`components`) and over the legacy screen CSS (this file's element resets and App.css, wallet.css, profile.css, ...),
+ * which lives in the `legacy` layer. Tailwind's preflight is not loaded: the resets below stay.
+ */
+@layer theme, legacy, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "./";
+
+@font-face {
+  font-family: Inter;
+  src: url("/fonts/inter-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/fonts/space-grotesk-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+/*
+ * Design tokens. One source of truth for legacy CSS (var(--brand)) and Tailwind utilities
+ * (bg-brand, border-line, rounded-panel). The root font size is 14px, so spacing and radii
+ * are defined in px rather than rem.
+ */
+:root {
+  /* Molipagos Contacto palette and wallet accents. */
+  --brand: #05304e;
+  --brand-hover: #0b4967;
+  --brand-foreground: #f8f8f8;
+  --accent: #00807b;
+  --accent-soft: #e7f5f2;
+  --accent-line: #94cac4;
+  --accent-highlight: #a9f1e1;
+  --ink: #010a14;
+  --muted: #545f68;
+  /* Surfaces and lines */
+  --line: #dce2e6;
+  --surface: #fff;
+  --surface-soft: #e9f0f3;
+  --page: #f6f9fa;
+  --brand-surface: linear-gradient(115deg, var(--brand) 55%, var(--brand-hover));
+  --contour: repeating-radial-gradient(ellipse at 116% -25%, transparent 0 9px, #7be9da45 10px, transparent 11.5px 16px);
+  --font-display: "Space Grotesk", Inter, system-ui, sans-serif;
+  /* Radii */
+  --panel-radius: 18px;
+  --dialog-radius: 22px;
+  /* Focus */
+  --focus-ring: var(--brand);
+}
+
+/*
+ * An open dialog locks page scrolling. Radix's own lock injects a <style> element, which the
+ * Content-Security-Policy (style-src 'self') refuses, so the lock is declared here.
+ */
+html:has([data-slot="dialog-content"]) {
+  overflow: hidden;
+}
+
+@theme inline {
+  --color-*: initial;
+  --color-white: #fff;
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-line: var(--accent-line);
+  --color-accent-highlight: var(--accent-highlight);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-surface: var(--surface);
+  --color-surface-soft: var(--surface-soft);
+  --color-page: var(--page);
+  --color-focus: var(--focus-ring);
+
+  --spacing: 4px;
+  --radius-*: initial;
+  --radius-control: 7px;
+  --radius-callout: 8px;
+  --radius-panel: var(--panel-radius);
+  --radius-dialog: var(--dialog-radius);
+  --text-*: initial;
+  --font-weight-*: initial;
+}
+
+@layer legacy {
+:root {
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  color: var(--ink);
+  background: var(--page);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  font-weight: 400;
+  font-size: 14px;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-width: 320px;
+}
+button,
+input,
+select {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+  color: inherit;
+  border: 0;
+  background: transparent;
+}
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button svg,
+a svg {
+  flex-shrink: 0;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+input,
+select {
+  min-width: 0;
+}
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 4px;
+}
+::selection {
+  background: #c6eee8;
+}
+main:focus {
+  outline: none;
+}
+}

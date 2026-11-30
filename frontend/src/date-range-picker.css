@@ -1,0 +1,115 @@
+@import "react-day-picker/style.css" layer(legacy);
+/* Legacy screen CSS: below Tailwind utilities, see index.css. */
+@layer legacy {
+.date-range-trigger {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 12px;
+  border: 1px solid #d9e4d5;
+  border-radius: 11px;
+  background: #fcfdfb;
+  color: #304c3e;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 400;
+}
+.date-range-trigger:hover, .date-range-trigger[aria-expanded="true"] {
+  border-color: #89a783;
+  background: #f5f9f3;
+}
+.date-range-trigger svg { flex-shrink: 0; color: #5b785f; }
+.date-range-trigger span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.date-range-popup {
+  z-index: 21;
+  max-width: var(--radix-popover-content-available-width);
+  max-height: var(--radix-popover-content-available-height);
+  overflow: auto;
+  padding: 12px;
+  border: 1px solid #dce7d8;
+  border-radius: 16px;
+  background: #fff;
+  color: #304c3e;
+  box-shadow: 0 10px 30px #213a2d24;
+  font-size: 13px;
+}
+.date-range-summary, .date-range-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.date-range-summary { padding: 4px 0 10px; border-bottom: 1px solid #e9ede3; }
+.date-range-summary > span { display: flex; align-items: center; gap: 5px; }
+.date-range-summary button {
+  display: inline-grid;
+  place-items: center;
+  min-width: 28px;
+  min-height: 28px;
+  padding: 4px;
+  border: 0;
+  background: transparent;
+  color: #526952;
+}
+.date-range-actions { padding-top: 9px; border-top: 1px solid #e9ede3; }
+.date-range-popup .rdp-root {
+  --rdp-accent-color: #24493b;
+  --rdp-accent-background-color: #edf3e5;
+  --rdp-range_middle-background-color: #e5efdf;
+  --rdp-day-width: 36px;
+  --rdp-day-height: 36px;
+  --rdp-day_button-width: 32px;
+  --rdp-day_button-height: 32px;
+  --rdp-months-gap: 14px;
+  --rdp-nav-height: 38px;
+  --rdp-nav_button-width: 30px;
+  --rdp-nav_button-height: 32px;
+  padding: 6px 0 9px;
+}
+/* Month titles stay at body size: the day grid, not the caption, is the focus. */
+.date-range-popup .rdp-month_caption { height: var(--rdp-nav-height); padding-inline-start: 6px; }
+.date-range-popup .rdp-caption_label { font-size: 14px; font-weight: 600; letter-spacing: -.005em; }
+.date-range-popup .rdp-weekday { font-size: 11px; font-weight: 500; color: #6a7c6e; }
+.date-range-popup .rdp-chevron { width: 18px; height: 18px; fill: #3f5d4a; }
+.date-range-popup .rdp-day {
+  padding: 0;
+  font-size: 13px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+.date-range-popup .rdp-day_button { margin-inline: auto; }
+.date-range-popup .rdp-selected {
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 100% 30px;
+}
+.date-range-popup .rdp-range_middle {
+  background-color: transparent;
+  background-image: linear-gradient(#e5efdf, #e5efdf);
+}
+.date-range-popup .rdp-range_middle:first-child { border-radius: 8px 0 0 8px; }
+.date-range-popup .rdp-range_middle:last-child { border-radius: 0 8px 8px 0; }
+.date-range-popup .rdp-selected:not(.rdp-range_middle) .rdp-day_button {
+  color: #fff;
+  background: var(--rdp-accent-color);
+  border: 0;
+  font-weight: 600;
+}
+.date-range-popup .rdp-day:not(.rdp-selected) .rdp-day_button:hover {
+  background: #edf3e5;
+  color: #24493b;
+}
+.date-range-popup .rdp-day_button:focus-visible {
+  outline: 2px solid #557649;
+  outline-offset: -2px;
+}
+.date-range-popup .rdp-selected:not(.rdp-range_middle) .rdp-day_button:focus-visible {
+  outline: 1px solid #eff8e8;
+  outline-offset: -4px;
+}
+@media (max-width: 600px) {
+  .date-range-summary > span { flex-wrap: wrap; }
+}
+}

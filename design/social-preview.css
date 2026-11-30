@@ -1,0 +1,81 @@
+@font-face {
+  font-family: Inter;
+  src: url("/fonts/inter-latin.woff2") format("woff2");
+  font-weight: 400 700;
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/fonts/space-grotesk-latin.woff2") format("woff2");
+  font-weight: 400 700;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  position: relative;
+  margin: 0;
+  width: 1200px;
+  height: 630px;
+  overflow: hidden;
+  padding: 58px 66px;
+  color: #05304e;
+  background: radial-gradient(ellipse at 5% 23%, #e2f2f8, transparent 60%), #f6f9fa;
+  font-family: Inter, sans-serif;
+}
+
+.wordmark {
+  display: flex;
+  align-items: center;
+  font: 700 35px / 1 "Space Grotesk", sans-serif;
+  letter-spacing: -.055em;
+}
+.wordmark img { width: 48px; margin-right: 13px; }
+.wordmark span, h1 span { color: #007b76; }
+
+h1 {
+  margin: 114px 0 21px;
+  font: 700 82px / .97 "Space Grotesk", sans-serif;
+  letter-spacing: -.07em;
+}
+p { max-width: 450px; margin: 0; color: #506774; font-size: 23px; line-height: 1.5; }
+
+.art {
+  position: absolute;
+  top: 124px;
+  right: 66px;
+  width: 510px;
+  height: 365px;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 24px;
+  background: radial-gradient(ellipse at 100% 4%, #268f9b, transparent 59%), linear-gradient(128deg, #071f38, #0a4969 62%, #146d73);
+}
+
+.art::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -20%;
+  transform: rotate(-14deg);
+  background: repeating-radial-gradient(ellipse at 70% 38%, transparent 0 17px, #79e3db52 18px 19px, transparent 20px 31px);
+  mask-image: linear-gradient(100deg, transparent 20%, #000);
+}
+
+.wallet {
+  position: absolute;
+  width: 282px;
+  height: 164px;
+  padding: 18px;
+  border: 1px solid #a9eee17a;
+  border-radius: 16px;
+  background: linear-gradient(133deg, #176177, #177a7e 68%, #20a195);
+  box-shadow: 0 20px 40px #051c38a0;
+  transform: translate(-8%, 4%) rotate(-12deg);
+  color: #effffb;
+}
+.wallet-back { transform: translate(18%, -12%) rotate(12deg); background: linear-gradient(131deg, #84e1d1a6, #d1ffef38); }
+.wallet img { width: 43px; }
+.wallet span { position: absolute; left: 18px; bottom: 15px; font: 700 25px / 1 "Space Grotesk", sans-serif; }

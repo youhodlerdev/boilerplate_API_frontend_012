@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fund B2B2X Sandbox Client"
+  short_description: "Simulate a Sandbox deposit and verify the balance"
+  default_prompt: "Use $b2b2x-sandbox-fund-client to simulate a CHF deposit for an existing Sandbox Client and confirm the credited balance."

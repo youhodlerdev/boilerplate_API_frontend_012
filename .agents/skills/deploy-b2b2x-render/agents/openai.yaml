@@ -1,0 +1,4 @@
+interface:
+  display_name: "Deploy B2B2X on Render"
+  short_description: "Deploy a client UI and BFF on Render"
+  default_prompt: "Use $deploy-b2b2x-render to prepare my client app for Render and verify its deployment."

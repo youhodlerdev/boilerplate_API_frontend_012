@@ -1,0 +1,221 @@
+/* Legacy screen CSS: below Tailwind utilities, see index.css. */
+@layer legacy {
+.overview-dashboard {
+  container-type: inline-size;
+  margin-bottom: 28px;
+}
+.portfolio-pair {
+  /* The chart card's heading row; the value card lines its first row up with it. */
+  --portfolio-head-row: 40px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: stretch;
+}
+.portfolio-balance, .overview-breakdown {
+  border-radius: 18px;
+  min-width: 0;
+  padding: clamp(20px, 2.4vw, 32px);
+}
+.portfolio-balance {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  border: 1px solid var(--line);
+  color: var(--brand);
+  /* Light like the chart card, with the brand contour lines drawn in a soft green. */
+  background: radial-gradient(ellipse at 100% 0, #dff4f0, transparent 65%), #f7fbfd;
+}
+.portfolio-balance::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: repeating-radial-gradient(ellipse at 116% -25%, transparent 0 9px, #15877f31 10px, transparent 11.5px 16px);
+  mask-image: linear-gradient(106deg, transparent 30%, #000 92%);
+}
+.portfolio-balance-head {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.portfolio-balance-head h2 { font-size: 14px; font-weight: 550; color: var(--muted); }
+.portfolio-refresh {
+  margin-inline-start: auto;
+  display: grid;
+  flex: 0 0 40px;
+  height: 40px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--accent);
+}
+.portfolio-refresh:hover { background: var(--accent-soft); }
+/* Overview value card: content from the top, Refresh in the corner of the first row. One height for
+   the total, a preview and a kept slice, so switching never resizes the cards. */
+.overview-value-card {
+  justify-content: flex-start;
+  /* Room for the tallest state: a slice with three assets, "and N more" and Return to summary. */
+  min-height: calc(2 * clamp(20px, 2.4vw, 32px) + 2px + 277px);
+}
+.overview-value-actions {
+  position: absolute;
+  top: clamp(20px, 2.4vw, 32px);
+  inset-inline-end: clamp(20px, 2.4vw, 32px);
+  z-index: 1;
+}
+.overview-value-card > .display-valuation { margin-top: 0; padding-inline-end: 52px; }
+
+.portfolio-balance > .display-valuation { max-width: 100%; margin: 8px 0 24px; }
+.portfolio-balance .display-valuation strong {
+  font-size: clamp(32px, 3.5vw, 58px);
+  font-weight: 550;
+  letter-spacing: -.035em;
+  line-height: 1.12;
+}
+.portfolio-balance .display-valuation strong { color: var(--brand); }
+.portfolio-balance .display-valuation small { color: var(--muted); }
+.portfolio-history {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 16px;
+  min-height: 40px;
+  margin-top: auto;
+  background: var(--brand);
+  color: #fff;
+  border-radius: 24px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.portfolio-history:hover { background: var(--brand-hover); }
+.overview-breakdown-head {
+  min-height: var(--portfolio-head-row);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px 14px;
+}
+.overview-breakdown-head h2 { font-size: 17px; letter-spacing: -.025em; }
+.overview-allocation-toggle {
+  display: flex;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--surface-soft);
+}
+.overview-allocation-toggle button { min-height: 34px; padding: 0 9px; border-radius: 7px; font-size: 12px; color: var(--muted); }
+.overview-allocation-toggle button[aria-pressed="true"] {
+  background: #fff; color: var(--brand); font-weight: 600; box-shadow: 0 1px 4px #123c5424;
+}
+.overview-breakdown {
+  display: flex;
+  flex-direction: column;
+  container-type: inline-size;
+  background: radial-gradient(ellipse at 0 100%, #eaf6f4, transparent 64%), #fff;
+}
+.allocation-layout {
+  flex: 1;
+  display: grid;
+  grid-template-columns: clamp(84px, 29cqi, 150px) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(16px, 5cqi, 32px);
+  margin-block: 12px 0;
+}
+.allocation-ring {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: repeating-conic-gradient(#d4e6e9 0deg 2deg, #e6f2f4 2deg 4deg);
+  box-shadow: 0 0 0 4px #fff, 0 0 0 5px var(--line);
+}
+.allocation-ring > span {
+  width: 73%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+  background: #f4fafb;
+  border-radius: 50%;
+}
+.allocation-message strong { font-size: clamp(17px, 4.2cqi, 24px); font-weight: 600; letter-spacing: -.035em; }
+.allocation-message p { max-width: 32ch; margin-top: 6px; color: var(--muted); font-size: 13px; line-height: 1.55; }
+@container (max-width: 320px) {
+  .allocation-layout { grid-template-columns: 70px minmax(0, 1fr); gap: 15px; }
+}
+/* Room for the longest view (five assets plus other holdings) and one row height for both views,
+   so switching between categories and assets never resizes the card. */
+.overview-breakdown-legend {
+  --legend-row: 30px;
+  display: grid;
+  align-content: center;
+  min-height: calc(6 * var(--legend-row));
+  margin: 0;
+}
+.overview-breakdown-legend > div, .overview-breakdown-legend dt, .overview-breakdown-legend dd {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+.overview-breakdown-legend > div { justify-content: space-between; min-height: var(--legend-row); padding: 0; font-size: 13px; }
+.overview-breakdown-legend dt { color: var(--ink); }
+.overview-breakdown-legend dd { margin: 0 0 0 auto; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.overview-breakdown-legend dd span, .allocation-note { color: var(--muted); font-size: 12px; }
+.overview-breakdown-legend dd strong { font-weight: 600; }
+.allocation-note { margin-top: 10px; }
+@container (max-width: 760px) {
+  .portfolio-pair { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .portfolio-pair > .portfolio-balance { order: -1; }
+}
+.overview-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.overview-breakdown-empty {
+  margin: 14px 0 0;
+  padding: 17px;
+  color: var(--muted);
+  background: var(--surface-soft);
+  border-radius: 9px;
+  font-size: 13px;
+}
+.asset-detail { display: grid; gap: 16px; }
+.asset-detail > .account-history-link { width: fit-content; margin-inline-start: 0; }
+.asset-detail > .page-heading { margin: 0; }
+.asset-detail-balance, .asset-market, .asset-history { padding: 20px; min-width: 0; }
+.asset-detail-balance .account-toolbar { padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.asset-detail-balance dl, .asset-market dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
+  gap: 14px;
+  margin: 14px 0 0;
+}
+.asset-primary-total { display: grid; gap: 5px; min-width: 0; }
+.asset-primary-total span { font-size: 13px; color: var(--muted); }
+.asset-primary-total strong { font-size: clamp(24px, 3vw, 36px); letter-spacing: -.035em; overflow-wrap: anywhere; color: var(--brand); }
+.asset-detail-balance dl { align-items: baseline; }
+.asset-detail-balance dl dt, .asset-market dt { color: var(--muted); font-size: 13px; }
+.asset-detail-balance dl dd, .asset-market dd { margin: 4px 0 0; font-size: 19px; font-weight: 650; overflow-wrap: anywhere; }
+.asset-market h2, .asset-history h2 { font-size: 17px; }
+.asset-market h2 { margin: 0; }
+.asset-market .wallet-muted { margin: 9px 0 0; }
+.asset-history h2 { margin: 0; }
+.asset-history-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-bottom: 12px; }
+.asset-inflow { color: #286443; }
+@media (max-width: 600px) {
+  .asset-detail-balance, .asset-history { padding: 14px; }
+  .overview-breakdown-head { gap: 8px; }
+}
+}

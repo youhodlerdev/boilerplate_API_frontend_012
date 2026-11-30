@@ -1,0 +1,19 @@
+node_modules/
+dist/
+coverage/
+test-results/
+playwright-report/
+.env
+.env.*
+!.env.example
+.DS_Store
+.claude/settings.local.json
+/.claude/launch.json
+.idea/
+*.tsbuildinfo
+
+# Private operator fixtures and local runtime state
+.local/
+
+# Downloaded API exports are disposable; keep source URLs in integration/environment.md.
+integration/openapi/

@@ -1,0 +1,38 @@
+/*
+ * Tooltip for icon-only and disabled controls: hover or keyboard focus shows `data-tooltip`.
+ * Pure CSS, so it also works on disabled buttons, never steals focus and stays put while the
+ * page scrolls. Touch devices get none. Set through <Tooltip> or <IconButton>.
+ */
+@layer components {
+  [data-tooltip] { position: relative; }
+  .tooltip-anchor { display: inline-flex; }
+  [data-tooltip]::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    z-index: 5;
+    padding: 5px 9px;
+    border-radius: 7px;
+    background: #1f3a2e;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.35;
+    letter-spacing: 0;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(-50%, 3px);
+    transition: opacity .12s, transform .12s;
+  }
+  [data-tooltip]:is(:hover, :focus-visible)::after { opacity: 1; transform: translate(-50%, 0); }
+  /* The last control in a row opens its tooltip toward the inside so it never clips. */
+  [data-tooltip-align="end"]::after { left: auto; right: 0; transform: translateY(3px); }
+  [data-tooltip-align="end"]:is(:hover, :focus-visible)::after { transform: none; }
+  /* Below the control, for controls along the top edge of a container that clips its content. */
+  [data-tooltip-side="bottom"]::after { bottom: auto; top: calc(100% + 8px); }
+  /* Light tooltip for controls on the dark brand surface. */
+  [data-tooltip-tone="inverse"]::after { background: #fff; color: #1f3a2e; box-shadow: 0 4px 14px #0b1f1633; }
+  @media (hover: none) { [data-tooltip]::after { display: none; } }
+}
