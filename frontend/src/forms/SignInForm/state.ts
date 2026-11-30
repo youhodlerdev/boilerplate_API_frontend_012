@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { failureText } from "../../data/DataBoundary";
+import { seal, type Sensitive } from "../../sensitive";
 import { FormBase } from "../core/FormBase";
 import type { AuthArgs } from "../auth/shared";
 
@@ -9,7 +10,7 @@ const schema = z.object({
   password: z.string().min(1, "This field is required.").max(1024, "This value is too long."),
 });
 
-type Input = { readonly email: string; readonly password: string };
+type Input = { readonly email: string; readonly password: Sensitive };
 
 export class SignInFormState extends FormBase<typeof schema, AuthArgs<Input>> {
   constructor(args: AuthArgs<Input>) {
@@ -22,7 +23,7 @@ export class SignInFormState extends FormBase<typeof schema, AuthArgs<Input>> {
   protected async submitValid({ email, password }: z.output<typeof schema>) {
     this.setApiError("");
     try {
-      await this.args.submit({ email, password });
+      await this.args.submit({ email, password: seal(password) });
       this.clearSecrets(["password"]);
     } catch (error) {
       this.setApiError(failureText(error));

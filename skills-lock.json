@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "skills": {
+    "application-localization": {
+      "source": "YouToken/ui-vault",
+      "revision": "f639231e784448ec1762ed17de3816d3ad9c30c9",
+      "path": ".agents/skills/application-localization",
+      "hash": "41880a804ce4277c8d466e4a2099cc45108195e8bd058694b0e9a105bacbde96"
+    },
+    "application-navigation": {
+      "source": "YouToken/ui-vault",
+      "revision": "f639231e784448ec1762ed17de3816d3ad9c30c9",
+      "path": ".agents/skills/application-navigation",
+      "hash": "6b8e18ef4facb4aabf40716ba4254ea8da7d803547d04df54a41baa9fa06bfc4"
+    },
+    "application-observability": {
+      "source": "YouToken/ui-vault",
+      "revision": "f639231e784448ec1762ed17de3816d3ad9c30c9",
+      "path": ".agents/skills/application-observability",
+      "hash": "86fb7734566c46cfda6603c776945f9859964ad778348ce58a01f46294261bac"
+    },
+    "browser-acceptance-testing": {
+      "source": "YouToken/ui-vault",
+      "revision": "f639231e784448ec1762ed17de3816d3ad9c30c9",
+      "path": ".agents/skills/browser-acceptance-testing",
+      "hash": "584348da34dbb48db7b94dc45882478ebb4c06713d76f1d095b34dde3522f347"
+    },
+    "contract-design": {
+      "source": "YouToken/ui-vault",
+      "revision": "f639231e784448ec1762ed17de3816d3ad9c30c9",
+      "path": ".agents/skills/contract-design",
+      "hash": "a3e17fbc2a760d6af3de703532d555ce62ddbb1174c5d403e2981b97580e3ee5"
+    },
+    "contract-first-delivery": {
+      "source": "YouToken/ui-vault",
+      "revision": "f639231e784448ec1762ed17de3816d3ad9c30c9",
+      "path": ".agents/skills/contract-first-delivery",
+      "hash": "7dedd5ea01e39553bbbaad2e769943a443da3cb4684a44e9e223b6ca10874a28"
+    },
+    "failure-classification": {
+      "source": "YouToken/ui-vault",
+      "revision": "f639231e784448ec1762ed17de3816d3ad9c30c9",
+      "path": ".agents/skills/failure-classification",
+      "hash": "3d054d9410d0aba7abf369a313a9f6cb4d3956b2e1cad132e8423602d8521011"
+    },
+    "frond-app-composition": {
+      "source": "YouToken/ui-vault",
+      "revision": "f639231e784448ec1762ed17de3816d3ad9c30c9",
+      "path": ".agents/skills/frond-app-composition",
+      "hash": "df757025e3e94885ea23b258b4d5989ad14df20ede9ba1c3c61c126bcf0618c4"
+    },
+    "frond-debugging": {
+      "source": "frondruntime/frond",
+      "revision": "0eb9b2bc705921ffe25f85bb6a92845d3fc647e9",
+      "path": "skills/frond-debugging (plus its LICENSE)",
+      "hash": "e1b39c515441f4062f3c3e7b80c56c497d94af8997c7f79f6f103dc135b4e49c"
+    },
+    "frond-form-workflows": {
+      "source": "YouToken/ui-vault",
+      "revision": "f639231e784448ec1762ed17de3816d3ad9c30c9",
+      "path": ".agents/skills/frond-form-workflows",
+      "hash": "a62efa03cef861112b816b9db6d93f4ec7e89a2ac8d1fab11da941f1101c0225"
+    },
+    "frond-graph-topology": {
+      "source": "frondruntime/frond",
+      "revision": "0eb9b2bc705921ffe25f85bb6a92845d3fc647e9",
+      "path": "skills/frond-graph-topology (plus its LICENSE)",
+      "hash": "378254dc2854208688363c507bdf5f5fa47f88040229e09cf084bbe35088307b"
+    },
+    "frond-node-authoring": {
+      "source": "frondruntime/frond",
+      "revision": "0eb9b2bc705921ffe25f85bb6a92845d3fc647e9",
+      "path": "skills/frond-node-authoring (plus its LICENSE)",
+      "hash": "c2f1abf095bc48bae2336572692b0cad59d8a27ccc66520cfd85abac7ba869f7"
+    },
+    "frond-node-mechanics": {
+      "source": "YouToken/ui-vault",
+      "revision": "f639231e784448ec1762ed17de3816d3ad9c30c9",
+      "path": ".agents/skills/frond-node-mechanics",
+      "hash": "8ebcbefcd445948e57d98de2139150dd25947be2809a377ceec2b85ec631b60d"
+    },
+    "frond-node-testing": {
+      "source": "frondruntime/frond",
+      "revision": "0eb9b2bc705921ffe25f85bb6a92845d3fc647e9",
+      "path": "skills/frond-node-testing (plus its LICENSE)",
+      "hash": "37d36867c1f9567f28a11c9cad9ee480f470b67408e5f7073a6626e82d43e4e9"
+    },
+    "frond-react": {
+      "source": "frondruntime/frond",
+      "revision": "0eb9b2bc705921ffe25f85bb6a92845d3fc647e9",
+      "path": "skills/frond-react (plus its LICENSE)",
+      "hash": "782023448a6fcbe1f0a38bdb312d4e888180b466ee25d1d2bd91f78c8e246550"
+    },
+    "frond-resource-models": {
+      "source": "YouToken/ui-vault",
+      "revision": "f639231e784448ec1762ed17de3816d3ad9c30c9",
+      "path": ".agents/skills/frond-resource-models",
+      "hash": "b34cdaa8ff21686b118134ab6d6989c8acaf89996b3b0621d36178f6536b5cd9"
+    },
+    "frond-review": {
+      "source": "frondruntime/frond",
+      "revision": "0eb9b2bc705921ffe25f85bb6a92845d3fc647e9",
+      "path": "skills/frond-review (plus its LICENSE)",
+      "hash": "89c0402c435c3a73eb4d870bf6e8ce4f668df5f30c13c6663fdc3388c1590d83"
+    },
+    "frond-runtime-diagnostics": {
+      "source": "YouToken/ui-vault",
+      "revision": "f639231e784448ec1762ed17de3816d3ad9c30c9",
+      "path": ".agents/skills/frond-runtime-diagnostics",
+      "hash": "c4c727af4264d5465bee7dbab468b6959a6cb01bba829d47655308f3ac28265e"
+    },
+    "frond-runtime-testing": {
+      "source": "YouToken/ui-vault",
+      "revision": "f639231e784448ec1762ed17de3816d3ad9c30c9",
+      "path": ".agents/skills/frond-runtime-testing",
+      "hash": "93ea616655645dc89faf119cfd2c46fccad3fca5963423bd5652ed3bab208db0"
+    },
+    "public-http-boundaries": {
+      "source": "YouToken/ui-vault",
+      "revision": "f639231e784448ec1762ed17de3816d3ad9c30c9",
+      "path": ".agents/skills/public-http-boundaries",
+      "hash": "5ae79e7a79424b5d9d4c086054f11f8eab55b77a30a4e0311a78b7835df26368"
+    }
+  }
+}

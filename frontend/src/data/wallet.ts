@@ -1,4 +1,5 @@
 import * as Frond from "@frondruntime/core";
+import { ignoreGraphFailure } from "../reporting";
 import type { Account, Balance, Network, Operation, Page, Pair } from "../api";
 import type { Verification } from "../VerificationStatus";
 import { csrfOf, SessionNode } from "./session";
@@ -135,8 +136,10 @@ export class AccountBalances extends Frond.NodeBase<BalancesSpec> {
     // A wall-clock tick while some view shows these balances; hidden pages skip the read.
     live: Frond.Driver.Live({
       start: (ctx) => window.setInterval(() => {
-        if (document.visibilityState === "visible") void ctx.node.actions.reload().catch(() => undefined);
+        if (document.visibilityState === "visible") void ctx.node.actions.reload().catch(ignoreGraphFailure);
       }, balanceRefreshMs),
+      // The resource does not depend on who observes it: a new reader keeps it running.
+      update: () => undefined,
       stop: (_ctx, timer: number) => window.clearInterval(timer),
     }),
   });

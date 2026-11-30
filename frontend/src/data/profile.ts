@@ -1,4 +1,5 @@
 import * as Frond from "@frondruntime/core";
+import { seal, unseal, type Sensitive } from "../sensitive";
 import { csrfOf, SessionNode } from "./session";
 import { WalletApi, type WalletClient } from "./transport";
 
@@ -13,8 +14,8 @@ export type AuthenticatorFactor = {
   readonly localPreview?: boolean;
 };
 
-/** A prepared setup: the key to enter manually and the same key as a QR code image. */
-export type AuthenticatorSetup = { readonly secret: string; readonly qr: string };
+/** A prepared setup: the key to enter manually and the same key as a QR code image, both sealed. */
+export type AuthenticatorSetup = { readonly secret: Sensitive; readonly qr: Sensitive };
 
 type AuthenticatorSpec = Frond.NodeSpec<{
   readonly mode: "async";
@@ -27,14 +28,14 @@ type AuthenticatorSpec = Frond.NodeSpec<{
   readonly result: AuthenticatorFactor;
   readonly actions: {
     /** Checks the password and prepares a setup; nothing changes until `enable` confirms a code. */
-    readonly prepare: Frond.ActionContract<{ readonly password: string }, AuthenticatorSetup>;
+    readonly prepare: Frond.ActionContract<{ readonly password: Sensitive }, AuthenticatorSetup>;
     /**
      * Confirms a prepared setup with a code from the app. The BFF ends the session on every device,
      * so the caller then refreshes `SessionNode` (the driver below says why this action does not).
      */
     readonly enable: Frond.ActionContract<{ readonly code: string }, void>;
     /** Removes the authenticator. Ends the session like `enable`. */
-    readonly disable: Frond.ActionContract<{ readonly password: string; readonly code: string }, void>;
+    readonly disable: Frond.ActionContract<{ readonly password: Sensitive; readonly code: string }, void>;
   };
 }>;
 
@@ -57,10 +58,12 @@ export class Authenticator extends Frond.NodeBase<AuthenticatorSpec> {
       ctx.setResult(await read(ctx.deps.api.result.client, ctx.signal));
     }),
     actions: {
-      prepare: Frond.Driver.Action(async (ctx, { password }) =>
-        ctx.deps.api.result.client.send<AuthenticatorSetup>("/auth/totp/setup", { password }, {
-          csrf: csrfOf(ctx.deps.session.result), signal: ctx.signal,
-        })),
+      prepare: Frond.Driver.Action(async (ctx, { password }) => {
+        const setup = await ctx.deps.api.result.client.send<{ secret: string; qr: string }>(
+          "/auth/totp/setup", { password: unseal(password) }, { csrf: csrfOf(ctx.deps.session.result), signal: ctx.signal },
+        );
+        return { secret: seal(setup.secret), qr: seal(setup.qr) };
+      }),
       enable: Frond.Driver.Action(async (ctx, { code }) => {
         const change = await ctx.deps.api.result.client.send<FactorChange>("/auth/totp/enable", { code }, {
           csrf: csrfOf(ctx.deps.session.result), signal: ctx.signal,
@@ -71,7 +74,7 @@ export class Authenticator extends Frond.NodeBase<AuthenticatorSpec> {
         ctx.setResult((current) => ({ ...current, enabled: change.enabled }));
       }),
       disable: Frond.Driver.Action(async (ctx, { password, code }) => {
-        const change = await ctx.deps.api.result.client.send<FactorChange>("/auth/totp/disable", { password, code }, {
+        const change = await ctx.deps.api.result.client.send<FactorChange>("/auth/totp/disable", { password: unseal(password), code }, {
           csrf: csrfOf(ctx.deps.session.result), signal: ctx.signal,
         });
         ctx.setResult((current) => ({ ...current, enabled: change.enabled }));

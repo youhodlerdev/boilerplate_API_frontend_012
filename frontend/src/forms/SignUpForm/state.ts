@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { failureText } from "../../data/DataBoundary";
+import { seal, type Sensitive } from "../../sensitive";
 import { FormBase } from "../core/FormBase";
 import type { AuthArgs } from "../auth/shared";
 
@@ -16,7 +17,7 @@ const schema = z.object({
   path: ["confirmPassword"], message: "Passwords do not match.",
 });
 
-type Input = { readonly email: string; readonly name: string; readonly password: string };
+type Input = { readonly email: string; readonly name: string; readonly password: Sensitive };
 
 export class SignUpFormState extends FormBase<typeof schema, AuthArgs<Input>> {
   constructor(args: AuthArgs<Input>) {
@@ -34,7 +35,7 @@ export class SignUpFormState extends FormBase<typeof schema, AuthArgs<Input>> {
   protected async submitValid({ email, name, password }: z.output<typeof schema>) {
     this.setApiError("");
     try {
-      await this.args.submit({ email, name, password });
+      await this.args.submit({ email, name, password: seal(password) });
       this.clearSecrets(["password", "confirmPassword"]);
     } catch (error) {
       // Keep the identity fields so a resumable registration can be submitted again.

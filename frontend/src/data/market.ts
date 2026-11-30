@@ -1,4 +1,5 @@
 import * as Frond from "@frondruntime/core";
+import { ignoreGraphFailure } from "../reporting";
 import { readSnapshot, writeSnapshot, type DisplayCurrency, type Price, type PriceResponse } from "./priceSnapshots";
 import { SessionNode } from "./session";
 import { WalletApi, type WalletClient } from "./transport";
@@ -117,7 +118,7 @@ export class AccountPrices extends Frond.NodeBase<AccountPricesSpec> {
           if (timer.stopped) return;
           if (document.visibilityState !== "visible") return schedule(unavailableRetryMs);
           // A failed reload keeps the current quotes; the next tick asks again.
-          void ctx.node.actions.reload().catch(() => undefined)
+          void ctx.node.actions.reload().catch(ignoreGraphFailure)
             .finally(() => {
               if (!timer.stopped) schedule(ctx.node.result.refreshAt - Date.now());
             });
@@ -125,6 +126,8 @@ export class AccountPrices extends Frond.NodeBase<AccountPricesSpec> {
         schedule(ctx.node.result.refreshAt - Date.now());
         return timer;
       },
+      // The resource does not depend on who observes it: a new reader keeps it running.
+      update: () => undefined,
       stop: (_ctx, timer: { id: number; stopped: boolean }) => {
         timer.stopped = true;
         window.clearTimeout(timer.id);
@@ -231,7 +234,9 @@ export class MarketChart extends Frond.NodeBase<ChartSpec> {
     },
     // A wall-clock tick while the chart is shown; a failed re-read keeps the chart on screen.
     live: Frond.Driver.Live({
-      start: (ctx) => window.setInterval(() => void ctx.node.actions.reload().catch(() => undefined), chartRefreshMs(ctx.node.args)),
+      start: (ctx) => window.setInterval(() => void ctx.node.actions.reload().catch(ignoreGraphFailure), chartRefreshMs(ctx.node.args)),
+      // The resource does not depend on who observes it: a new reader keeps it running.
+      update: () => undefined,
       stop: (_ctx, timer: number) => window.clearInterval(timer),
     }),
   });

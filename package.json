@@ -12,16 +12,21 @@
     "typecheck": "tsc -p frontend/tsconfig.json && tsc -p tsconfig.node.json && tsc -p backend/tsconfig.json --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
+    "test:e2e:dev": "npm run typecheck && tsc -p backend/tsconfig.json --outDir dist/e2e-dev && NODE_ENV=development vite build --config frontend/vite.config.ts --mode development --outDir ../dist/e2e-dev/frontend --emptyOutDir && E2E_BUILD=dev playwright test",
     "test:db": "tsx --env-file-if-exists=.env --test --test-concurrency=1 tests/database.test.ts tests/sandbox-identity.database.test.ts tests/signup.database.test.ts",
     "contract:check": "tsx scripts/check-contract.mts",
+    "skills:check": "tsx scripts/skills-lock.mts",
+    "skills:lock": "tsx scripts/skills-lock.mts --write",
+    "hooks:install": "git config core.hooksPath .githooks",
+    "frond:hub": "bunx @frondruntime/hub@0.7.0",
     "signup:role:sync": "tsx --env-file-if-exists=.env backend/sync-signup-role.ts",
     "idp:users": "node --env-file-if-exists=.env dist/backend/idp/provision-sandbox.js",
     "verification:issue": "node dist/backend/issue-verification-link.js",
     "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\""
   },
   "dependencies": {
-    "@frondruntime/core": "^0.5.0",
-    "@frondruntime/react": "0.5.0",
+    "@frondruntime/core": "0.7.0",
+    "@frondruntime/react": "0.7.0",
     "@radix-ui/react-dialog": "^1.3.1",
     "@radix-ui/react-popover": "^1.3.1",
     "@radix-ui/react-slot": "^1.5.0",
@@ -53,6 +58,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@frondruntime/devtools": "0.7.0",
     "@playwright/test": "^1.65.1",
     "@tailwindcss/vite": "^4.3.5",
     "@types/connect-pg-simple": "^7.0.3",

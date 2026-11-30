@@ -1,7 +1,7 @@
 import { fileURLToPath } from "node:url";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
-import { defineConfig, type ProxyOptions, type UserConfig } from "vite";
+import { defineConfig, type Plugin, type ProxyOptions, type UserConfig } from "vite";
 
 const sandboxWallet = "https://b2b2x-client-gen-1.onrender.com";
 const localHost = "localhost:5173";
@@ -25,10 +25,27 @@ const sandboxProxy: ProxyOptions = {
   },
 };
 
+/**
+ * sonner injects its stylesheet as an inline <style> element, which the CSP refuses on every page
+ * load. frontend/src/notifications.tsx bundles sonner/dist/styles.css instead, so the build turns
+ * the injection off. A sonner release that renames the helper fails the build here.
+ */
+function sonnerWithoutInlineStyles(): Plugin {
+  const helper = "function __insertCSS(code) {";
+  return {
+    name: "sonner-without-inline-styles",
+    transform(code, id) {
+      if (!/[\\/]node_modules[\\/]sonner[\\/]dist[\\/]index\.m?js$/.test(id)) return null;
+      if (!code.includes(helper)) this.error("sonner no longer defines __insertCSS; review its inline styles and the CSP");
+      return { code: code.replace(helper, `${helper} return;`), map: null };
+    },
+  };
+}
+
 // https://vite.dev/config/
 export default defineConfig(({ command, mode, isPreview }): UserConfig => ({
   root: fileURLToPath(new URL(".", import.meta.url)),
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), sonnerWithoutInlineStyles()],
   resolve: {
     // Radix's scroll lock injects a <style> element that the CSP refuses; see frontend/src/ui/remove-scroll.tsx.
     alias: { "react-remove-scroll": fileURLToPath(new URL("./src/ui/remove-scroll.tsx", import.meta.url)) },

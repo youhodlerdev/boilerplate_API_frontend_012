@@ -11,6 +11,7 @@ import {
 import { ClientAccounts, CustomerVerification } from "../../frontend/src/data/wallet";
 import { AuthenticatorFormState } from "../../frontend/src/forms/AuthenticatorForm/state";
 import { CreateAccountFormState } from "../../frontend/src/forms/CreateAccountForm/state";
+import { seal, unseal } from "../../frontend/src/sensitive";
 
 const harnesses: FrondTest.FrondTestHarness[] = [];
 afterEach(async () => {
@@ -44,8 +45,10 @@ describe("authenticator node", () => {
     });
     const authenticator = await harnessWith(api.override, signedInSessionOverride())
       .startNode(Authenticator, Frond.Args.none);
-    expect(await authenticator.actions.prepare({ password: "fixture-password" })).toEqual(setup);
-    expect(posts(api.calls)).toEqual([
+    const prepared = await authenticator.actions.prepare({ password: seal("fixture-password") });
+    expect({ secret: unseal(prepared.secret), qr: unseal(prepared.qr) }).toEqual(setup);
+    expect(String(prepared.secret)).not.toContain(setup.secret);
+    expect(posts(api.calls)).toMatchObject([
       { method: "POST", path: "/auth/totp/setup", body: { password: "fixture-password" }, csrf: "csrf-test", key: undefined },
     ]);
     expect(authenticator.result.enabled).toBe(false);
@@ -61,7 +64,7 @@ describe("authenticator node", () => {
       .startNode(Authenticator, Frond.Args.none);
     await authenticator.actions.enable({ code: "123456" });
     expect(authenticator.result).toEqual({ enabled: true, canManage: true });
-    await authenticator.actions.disable({ password: "fixture-password", code: "654321" });
+    await authenticator.actions.disable({ password: seal("fixture-password"), code: "654321" });
     expect(authenticator.result).toEqual({ enabled: false, canManage: true });
     expect(posts(api.calls).map(({ path, body, csrf }) => [path, body, csrf])).toEqual([
       ["/auth/totp/enable", { code: "123456" }, "csrf-test"],
@@ -130,7 +133,7 @@ describe("authenticator form", () => {
     }) as AuthenticatorFormState & Submittable;
     form.field("password").set("fixture-password");
     await form.submit();
-    expect(form.step.setup).toEqual(setup);
+    expect(form.step.setup && unseal(form.step.setup.secret)).toBe(setup.secret);
     expect(form.field("password").value).toBe("");
     form.field("code").set("123456");
     await form.submit();

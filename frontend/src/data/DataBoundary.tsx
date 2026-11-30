@@ -3,6 +3,7 @@ import { LoaderCircle } from "lucide-react";
 import { Component, Suspense, type ErrorInfo, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { errorText, RequestError } from "../api";
+import { reportDefect } from "../reporting";
 import { Callout, CalloutAction } from "../ui/callout";
 
 /** Frond wraps driver and action failures; screens show the API error that caused them. */
@@ -53,8 +54,11 @@ class ErrorBoundary extends Component<
   }
 
   componentDidCatch(error: unknown, info: ErrorInfo) {
-    // A read failure is already a runtime event; anything else is a rendering defect worth seeing.
-    if (!FrondReact.isRecoverableNodeError(error)) console.error(error, info.componentStack);
+    // A read failure is already a runtime event, reported by the runtime sink; anything else is a
+    // rendering defect owned by this boundary.
+    if (FrondReact.isRecoverableNodeError(error)) return;
+    if (import.meta.env.DEV) console.error(info.componentStack);
+    reportDefect(error, "react.boundary", FrondReact.getErrorReport(error).diagnostic);
   }
 
   retry = () => {

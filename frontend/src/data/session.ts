@@ -1,4 +1,6 @@
 import * as Frond from "@frondruntime/core";
+import { ignoreGraphFailure } from "../reporting";
+import { unseal, type Sensitive } from "../sensitive";
 import type { Session, Status } from "../api";
 import { WalletApi, type WalletClient } from "./transport";
 import { announceSignOut, listenSessionEvents } from "./sessionEvents";
@@ -27,9 +29,9 @@ type SessionSpec = Frond.NodeSpec<{
   readonly result: SessionState;
   readonly actions: {
     readonly refresh: Frond.ActionContract<void, void>;
-    readonly signIn: Frond.ActionContract<{ readonly email: string; readonly password: string }, AuthResponse>;
+    readonly signIn: Frond.ActionContract<{ readonly email: string; readonly password: Sensitive }, AuthResponse>;
     readonly signUp: Frond.ActionContract<
-      { readonly email: string; readonly name: string; readonly password: string }, AuthResponse>;
+      { readonly email: string; readonly name: string; readonly password: Sensitive }, AuthResponse>;
     readonly verifyMfa: Frond.ActionContract<{ readonly code: string }, AuthResponse>;
     readonly signOut: Frond.ActionContract<void, void>;
     readonly expire: Frond.ActionContract<void, void>;
@@ -82,7 +84,9 @@ export class SessionNode extends Frond.NodeBase<SessionSpec> {
     })),
     // Held by the composition root: a request that finds the session gone, or a sign-out in another tab.
     live: Frond.Driver.Live({
-      start: (ctx) => listenSessionEvents(() => void ctx.node.actions.expire().catch(() => undefined)),
+      start: (ctx) => listenSessionEvents(() => void ctx.node.actions.expire().catch(ignoreGraphFailure)),
+      // The resource does not depend on who observes it: a new reader keeps it running.
+      update: () => undefined,
       stop: (_ctx, stopListening: () => void) => stopListening(),
     }),
     actions: {
@@ -90,13 +94,15 @@ export class SessionNode extends Frond.NodeBase<SessionSpec> {
         const read = await readSession(ctx.deps.api.result.client, ctx.signal);
         ctx.setResult((current) => next(current, read));
       }, { admission: "join" }),
-      signIn: Frond.Driver.Action(async (ctx, input) => {
-        const step = await authenticate(ctx.deps.api.result.client, "/auth/login", input, csrfOf(ctx.node.result), ctx.signal);
+      signIn: Frond.Driver.Action(async (ctx, { password, ...input }) => {
+        const body = { ...input, password: unseal(password) };
+        const step = await authenticate(ctx.deps.api.result.client, "/auth/login", body, csrfOf(ctx.node.result), ctx.signal);
         ctx.setResult((current) => afterAuthentication(current, step));
         return step.response;
       }),
-      signUp: Frond.Driver.Action(async (ctx, input) => {
-        const step = await authenticate(ctx.deps.api.result.client, "/auth/signup", input, csrfOf(ctx.node.result), ctx.signal);
+      signUp: Frond.Driver.Action(async (ctx, { password, ...input }) => {
+        const body = { ...input, password: unseal(password) };
+        const step = await authenticate(ctx.deps.api.result.client, "/auth/signup", body, csrfOf(ctx.node.result), ctx.signal);
         ctx.setResult((current) => afterAuthentication(current, step));
         return step.response;
       }),

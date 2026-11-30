@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { Form, useFormState, useLatestCallback } from "../core/Form";
 import { PasswordField, TextField } from "../core/fields";
 import { AuthenticatorFormState, type AuthenticatorArgs } from "./state";
+import { unseal } from "../../sensitive";
 
 /** Sets up or disables the authenticator app for the signed-in customer. */
 export const AuthenticatorForm = observer(function AuthenticatorForm({ onCancel, ...args }: AuthenticatorArgs & {
@@ -40,10 +41,10 @@ export const AuthenticatorForm = observer(function AuthenticatorForm({ onCancel,
           )}
           {setup && (
             <div className="profile-authenticator-setup">
-              <img src={setup.qr} width="200" height="200" alt={t("Authenticator setup QR code")} />
+              <img src={unseal(setup.qr)} width="200" height="200" alt={t("Authenticator setup QR code")} />
               <div>
                 <p>{t("Scan this QR code in your authenticator app, or enter the setup key manually. Setup expires in 10 minutes.")}</p>
-                <dl><dt>{t("Setup key")}</dt><dd><code>{setup.secret}</code></dd></dl>
+                <dl><dt>{t("Setup key")}</dt><dd><code>{unseal(setup.secret)}</code></dd></dl>
               </div>
             </div>
           )}

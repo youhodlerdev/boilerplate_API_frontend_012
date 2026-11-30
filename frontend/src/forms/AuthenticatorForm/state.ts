@@ -4,6 +4,7 @@ import { RequestError } from "../../api";
 import { failureText, sourceError } from "../../data/DataBoundary";
 import type { AuthenticatorSetup } from "../../data/profile";
 import { FormBase } from "../core/FormBase";
+import { seal, type Sensitive } from "../../sensitive";
 
 type Step = { setup: AuthenticatorSetup | null };
 
@@ -29,9 +30,9 @@ export type AuthenticatorArgs = {
   /** Whether an authenticator is currently enabled: the form then disables it. */
   readonly enabled: boolean;
   /** The `Authenticator` node steps: prepare a setup, confirm it, or remove the authenticator. */
-  readonly prepare: (input: { readonly password: string }) => Promise<AuthenticatorSetup>;
+  readonly prepare: (input: { readonly password: Sensitive }) => Promise<AuthenticatorSetup>;
   readonly enable: (input: { readonly code: string }) => Promise<void>;
-  readonly disable: (input: { readonly password: string; readonly code: string }) => Promise<void>;
+  readonly disable: (input: { readonly password: Sensitive; readonly code: string }) => Promise<void>;
   /** Runs after the setting changes; the session is signed out on every device. */
   readonly onChanged: () => Promise<void>;
 };
@@ -60,9 +61,9 @@ export class AuthenticatorFormState extends FormBase<Schema, AuthenticatorArgs> 
     this.setApiError("");
     try {
       if (!enabled && !this.step.setup) {
-        this.setSetup(await prepare({ password }));
+        this.setSetup(await prepare({ password: seal(password) }));
       } else {
-        await (enabled ? disable({ password, code }) : enable({ code }));
+        await (enabled ? disable({ password: seal(password), code }) : enable({ code }));
         this.setSetup(null);
         this.clearSecrets(["code"]);
         await onChanged();

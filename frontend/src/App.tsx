@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { ignoreGraphFailure } from "./reporting";
 import i18n from "./i18n";
 import {
   useEffect,
@@ -1322,7 +1323,7 @@ const CombinedHistoryList = observer(function CombinedHistoryList({ args, page, 
         onNext={() => {
           onPage(page + 1);
           // A failed page shows through the node's operation failure above, with Try again.
-          void history.node.actions.loadPage(page + 1).catch(() => undefined);
+          void history.node.actions.loadPage(page + 1).catch(ignoreGraphFailure);
         }}
       />
     </>

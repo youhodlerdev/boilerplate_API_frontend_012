@@ -1,10 +1,15 @@
 import { defineConfig, devices } from "@playwright/test";
+
+// `npm run test:e2e:dev` serves a development build from dist/e2e-dev, with Frond's development
+// checks on; `npm run test:e2e` serves the production build in dist.
+const dist = process.env.E2E_BUILD === "dev" ? "dist/e2e-dev" : "dist";
+
 export default defineConfig({
   testDir: "./tests/e2e",
   fullyParallel: true,
   use: { baseURL: "http://127.0.0.1:4197", trace: "retain-on-failure" },
   webServer: {
-    command: "node dist/backend/index.js",
+    command: `node ${dist}/backend/index.js`,
     port: 4197,
     reuseExistingServer: false,
     env: {

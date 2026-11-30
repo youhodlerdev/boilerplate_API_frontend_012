@@ -1,6 +1,13 @@
 # MoliPagos wallet integration status
 
-Updated 2026-11-25. **Hosted portal: https://b2b2x-client-gen-1.onrender.com**.
+Updated 2026-11-30. **Hosted portal: https://b2b2x-client-gen-1.onrender.com**.
+
+## MoliPagos Frond 0.7 sync on 2026-11-30
+
+- Ported the reference branch `frond-0.7` through `ee229d68bbc694581545f63a41c89505ec61a1b0` from the previous sync at `a0c7fe5`. The account view now updates its valuation when quotes expire. Additional readers share the running balance and price refresh timers.
+- Frond core and React are pinned to 0.7.0. The local devtools hub identifies this wallet as `molipagos-wallet`. Passwords and authenticator setup keys are redacted in graph diagnostics. PostHog delivery requires provider configuration.
+- Verified locally with a clean lockfile install, typechecking, a production build, 225 unit and HTTP tests, and the checksums of all 20 locked skills. Total production JavaScript and CSS grew from 530 kB to 538 kB using gzip level 6. The Render deployment records below refer to earlier releases.
+- All 38 desktop and mobile browser checks passed on each of the production and development builds. In the quote refresh scenario, the displayed value of 2 BTC changed from 20 USD to 60 USD when the fixture price changed, with the account page still open.
 
 ## MoliPagos reference sync on 2026-11-25
 

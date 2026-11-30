@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { observer } from "mobx-react-lite";
 import { useTranslation } from "react-i18next";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Eye, EyeOff, Plus, RefreshCw, Trash2, WalletCards, Wallet } from "lucide-react";
@@ -16,7 +17,9 @@ import { Tooltip } from "./ui/tooltip";
 import { hasBalance, readPreferences, walletPreferencesKey, type Preferences } from "./accountAssets";
 
 
-export function AccountWallets({
+// An observer: the price reads below reach React only through MobX (Frond 0.7), so without it a
+// re-read quote would leave the valuation stale.
+export const AccountWallets = observer(function AccountWallets({
   accountId, principalId, active, heading: Heading, balances, deposits, choices, cryptoAssets, assetActions,
   loading, error, onRefresh, choicesError,
 }: {
@@ -286,4 +289,4 @@ export function AccountWallets({
       ) : null}
     </section>
   );
-}
+});

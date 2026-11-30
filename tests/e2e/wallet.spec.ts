@@ -1,7 +1,16 @@
 import { expect, test } from "@playwright/test";
 
 const agreementRead = /\/api\/agreements\?/;
+// The development build (`npm run test:e2e:dev`) turns on Frond's checks: a write to a frozen
+// result or a node read outside an observer throws. Fail any journey with an uncaught page error.
+const developmentBuild = process.env.E2E_BUILD === "dev";
+let pageErrors: string[] = [];
+test.afterEach(() => {
+  if (developmentBuild) expect(pageErrors, "uncaught page errors").toEqual([]);
+});
 test.beforeEach(async ({ page }) => {
+  pageErrors = [];
+  page.on("pageerror", (error) => pageErrors.push(error.message));
   await page.route("**/api/wallet/catalog/fiat", (route) =>
     route.fulfill({ json: { items: [], next_page_token: null } }));
   await page.route(agreementRead, (route) => route.fulfill({ json: { type: "clear" } }));
@@ -1542,6 +1551,48 @@ test("an unfunded account shows both asset classes and usable crypto wallets", a
   await page.getByRole("button", { name: "Deposit", exact: true }).click();
   await expect(dialog.getByRole("alert")).toHaveText("Verification status unavailable");
   await expect(dialog.getByRole("button", { name: "Asset", exact: true })).toBeVisible();
+});
+
+test("account balances revalue themselves when their prices are read again", async ({ page }) => {
+  const account = { id: "22222222-2222-4222-8222-222222222222", status: "active", display_name: "Main" };
+  const path = `/accounts/${account.id}`;
+  let btcPrice = "10";
+  await page.route("**/api/status", (route) => route.fulfill({ json: { integration: "configured", sessions: true } }));
+  await page.route("**/api/session", (route) => route.fulfill({
+    json: { state: "authenticated", capabilities: ["accounts.read", "clients.read"], csrfToken: "fixture", principal: { id: "customer", display_name: "Example", email: null } },
+  }));
+  await page.route("**/api/verification", (route) => route.fulfill({ json: { status: "verified" } }));
+  await page.route("**/api/auth/totp", (route) => route.fulfill({ json: { enabled: true } }));
+  await page.route("**/api/accounts", (route) => route.fulfill({ json: { items: [account], next_page_token: null } }));
+  await page.route(`**/api${path}`, (route) => route.fulfill({ json: account }));
+  await page.route(`**/api${path}/balances`, (route) => route.fulfill({ json: {
+    items: [{ asset: "BTC", available: "2", held: "0", total: "2" }],
+  } }));
+  await page.route("**/api/wallet/capabilities", (route) => route.fulfill({ json: { capabilities: [] } }));
+  await page.route("**/api/wallet/catalog/networks", (route) => route.fulfill({ json: {
+    items: [{ code: "bitcoin", display_name: "Bitcoin", active: true, assets: ["BTC"] }], next_page_token: null,
+  } }));
+  await page.route("**/api/wallet/accounts/*/intents", (route) => route.fulfill({ json: { items: [] } }));
+  await page.route("**/api/wallet/accounts/*/crypto-deposit-networks?*", (route) => route.fulfill({ json: {
+    items: [{ code: "bitcoin", display_name: "Bitcoin", active: true, assets: ["BTC"] }], next_page_token: null,
+  } }));
+  await page.route("**/api/wallet/accounts/*/readiness", (route) => route.fulfill({ json: { routes: [] } }));
+  // Each quote expires a second after it is given, so the shown prices are read again while visible.
+  await page.route("**/api/wallet/accounts/*/prices?*", (route) => {
+    const quote = new URL(route.request().url()).searchParams.get("quote_asset");
+    return route.fulfill({ json: {
+      quote_asset: quote, expires_at: Date.now() + 1_000,
+      prices: [{ asset: "BTC", price: btcPrice, change_24h: null }],
+    } });
+  });
+  await page.route(`**/api${path}/history?*`, (route) => route.fulfill({ json: { items: [], next_page_token: null } }));
+
+  await page.goto(path);
+  const wallets = page.getByRole("region", { name: "Balances", exact: true });
+  await expect(wallets.getByText("≈ 20.00 USD", { exact: true })).toBeVisible();
+  btcPrice = "30";
+  // No reload and no click: the price node re-reads the expired quote and the valuation follows.
+  await expect(wallets.getByText("≈ 60.00 USD", { exact: true })).toBeVisible({ timeout: 10_000 });
 });
 
 test("wallet assets reappear after new credits and open an asset-specific activity view", async ({ page }) => {

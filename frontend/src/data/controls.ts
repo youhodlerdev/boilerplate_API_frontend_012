@@ -1,4 +1,5 @@
 import type * as FrondReact from "@frondruntime/react";
+import { ignoreGraphFailure } from "../reporting";
 
 /**
  * Re-reads a node for a Refresh or Try again button: a ready node refreshes, a failed or not yet
@@ -8,5 +9,5 @@ import type * as FrondReact from "@frondruntime/react";
 export function reread(controls: FrondReact.UseNodeControls): Promise<void> {
   return controls.refresh()
     .then((result) => result._tag === "Failure" ? controls.ensureReady() : undefined)
-    .catch(() => undefined);
+    .catch(ignoreGraphFailure);
 }

@@ -1,4 +1,5 @@
 import * as Frond from "@frondruntime/core";
+import { ignoreGraphFailure } from "../reporting";
 import {
   agreementsChallenge, type AgreementAcceptance, type AgreementsChallenge,
 } from "../../../shared/challenges";
@@ -33,7 +34,9 @@ export class WalletAgreements extends Frond.NodeBase<AgreementSpec> {
     })),
     acquire: Frond.Driver.Acquire((ctx) => read(ctx.deps.api.result.client, ctx.args, ctx.signal)),
     live: Frond.Driver.Live({
-      start: (ctx) => listenAgreementRefresh(() => void ctx.node.actions.recheck().catch(() => undefined), ctx.node.args.scope),
+      start: (ctx) => listenAgreementRefresh(() => void ctx.node.actions.recheck().catch(ignoreGraphFailure), ctx.node.args.scope),
+      // The resource does not depend on who observes it: a new reader keeps it running.
+      update: () => undefined,
       stop: (_ctx, unsubscribe: () => void) => unsubscribe(),
     }),
     actions: {

@@ -44,6 +44,8 @@ npm run build
 npm test
 npm run contract:check
 npm run test:e2e
+npm run test:e2e:dev
+npm run skills:check
 ```
 
 The production build contains `dist/frontend/`, `dist/backend/` and

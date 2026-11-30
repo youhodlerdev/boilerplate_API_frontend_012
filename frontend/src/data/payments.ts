@@ -1,4 +1,5 @@
 import * as Frond from "@frondruntime/core";
+import { ignoreGraphFailure } from "../reporting";
 import { RequestError, type Network, type Page } from "../api";
 import type { AssetKind } from "../assetCatalog";
 import { csrfOf, SessionNode } from "./session";
@@ -363,8 +364,10 @@ export class FundingEndpoints extends Frond.NodeBase<EndpointsSpec> {
     live: Frond.Driver.Live({
       start: (ctx) => globalThis.setInterval(() => {
         if (ctx.node.result.items.some(({ status }) => status === "provisioning"))
-          void ctx.node.actions.reload().catch(() => undefined);
+          void ctx.node.actions.reload().catch(ignoreGraphFailure);
       }, provisioningPollMs),
+      // The resource does not depend on who observes it: a new reader keeps it running.
+      update: () => undefined,
       stop: (_ctx, timer: ReturnType<typeof setInterval>) => globalThis.clearInterval(timer),
     }),
   });

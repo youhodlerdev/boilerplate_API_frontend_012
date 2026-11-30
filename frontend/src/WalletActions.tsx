@@ -1,4 +1,5 @@
 import { AmountField, ValidatedForm, ValidatedLabel, ValidatedPicker } from "./FormValidation";
+import { ignoreGraphFailure } from "./reporting";
 import {
   useEffect,
   useId,
@@ -81,7 +82,7 @@ type VerificationRead = ReturnType<typeof FrondReact.useNodeRead<typeof Customer
  * stays visible through the read itself (its error or `operationFailure`), so the promise only settles.
  */
 function reread(ready: boolean, controls: Controls): Promise<unknown> {
-  return ready ? controls.refresh() : controls.ensureReady().catch(() => undefined);
+  return ready ? controls.refresh() : controls.ensureReady().catch(ignoreGraphFailure);
 }
 
 /**
@@ -259,7 +260,7 @@ const ActiveRoutes = observer(function ActiveRoutes({ accountId, payouts, issueA
     choices: read._tag === "Ready" ? read.node.choices : new Map(),
     error: read._tag === "Error" ? failureText(read.error) : "",
     reload: () => {
-      void (read._tag === "Ready" ? read.node.actions.reload() : controls.ensureReady()).catch(() => undefined);
+      void (read._tag === "Ready" ? read.node.actions.reload() : controls.ensureReady()).catch(ignoreGraphFailure);
     },
   };
   return (
@@ -351,7 +352,7 @@ export const WalletActions = observer(function WalletActions({
   function checkVerification() {
     void verificationControls.refresh()
       .then((outcome) => outcome._tag === "Failure" ? verificationControls.ensureReady() : undefined)
-      .catch(() => undefined);
+      .catch(ignoreGraphFailure);
   }
   function openAction(kind: string, selectedAsset = initialAsset) {
     setAsset(selectedAsset);
@@ -1547,7 +1548,7 @@ const EndpointRequest = observer(function EndpointRequest({ args, preparing }: {
   const controls = FrondReact.useNodeControls(DepositEndpointRequest, args);
   return <RequestProgress pending={read._tag !== "Ready" && read._tag !== "Error"}
     error={read._tag === "Error" ? read.error : undefined} preparing={preparing}
-    onRetry={() => void controls.ensureReady().catch(() => undefined)} />;
+    onRetry={() => void controls.ensureReady().catch(ignoreGraphFailure)} />;
 });
 
 type InstructionRequestArgs = { accountId: string; asset: string; fiatRail: string; key: string };
@@ -1557,7 +1558,7 @@ const InstructionRequest = observer(function InstructionRequest({ args }: { args
   const controls = FrondReact.useNodeControls(DepositInstructionRequest, args);
   return <RequestProgress pending={read._tag !== "Ready" && read._tag !== "Error"}
     error={read._tag === "Error" ? read.error : undefined} preparing="Preparing deposit details…"
-    onRetry={() => void controls.ensureReady().catch(() => undefined)} />;
+    onRetry={() => void controls.ensureReady().catch(ignoreGraphFailure)} />;
 });
 
 const CryptoDeposit = observer(function CryptoDeposit({
@@ -1957,7 +1958,7 @@ const AccountRecipients = observer(function AccountRecipients({ accounts, accoun
   return <RecipientDirectory accounts={accounts} selected={accountId} rail={rail} recipients={{
     destinations: read._tag === "Ready" ? read.node : undefined,
     error: read._tag === "Error" ? failureText(read.error) : "",
-    retry: () => void controls.ensureReady().catch(() => undefined),
+    retry: () => void controls.ensureReady().catch(ignoreGraphFailure),
   }} />;
 });
 const RecipientDirectory = observer(function RecipientDirectory({ accounts, selected, rail, recipients }: {

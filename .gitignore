@@ -14,6 +14,8 @@ playwright-report/
 
 # Private operator fixtures and local runtime state
 .local/
+# Frond devtools hub lockfiles
+.frond/
 
 # Downloaded API exports are disposable; keep source URLs in integration/environment.md.
 integration/openapi/
