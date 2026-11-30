@@ -1,0 +1,4 @@
+interface:
+  display_name: "Provision B2B2X Enterprise"
+  short_description: "Set up a sandbox enterprise from compliance"
+  default_prompt: "Use $provision-b2b2x-enterprise to set up the Sandbox enterprise from the compliance account and verify customer self-registration in the wallet."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Quick B2B2X Sandbox Setup"
+  short_description: "Create and verify Sandbox customers and enterprises"
+  default_prompt: "Use $b2b2x-sandbox-quick-setup to create a new customer who can sign in to the Sandbox wallet."

@@ -1,0 +1,128 @@
+/* Legacy screen CSS: below Tailwind utilities, see index.css. */
+@layer legacy {
+.history-account-filter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+.search-select { position: relative; min-width: 0; }
+.history-account-filter .search-select { width: clamp(170px, 25vw, 265px); }
+.address-account-filter { display: grid; gap: 6px; width: min(100%, 360px); }
+.search-select--language .search-select-trigger { min-height: 36px; }
+.validated-picker { display: grid; gap: 6px; }
+.validated-picker > span:first-child { font-size: 13px; color: var(--ink); }
+.search-select-trigger[aria-invalid="true"] { border-color: #a64035; }
+.search-select-trigger {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: #fff;
+  color: var(--brand);
+  text-align: left;
+}
+.search-select-trigger:hover,
+.search-select-trigger[aria-expanded="true"] {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+}
+.search-select-trigger span:not(.account-icon) { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.search-select-trigger svg { flex-shrink: 0; color: var(--accent); }
+/* Account icons keep their own colour and size inside triggers. */
+.search-select-trigger .account-icon svg { color: inherit; }
+.search-select-trigger[aria-expanded="true"] > svg:last-child { rotate: 180deg; }
+.search-select-popup {
+  position: fixed;
+  z-index: 20;
+  inset: auto;
+  margin: 0;
+  overflow: hidden;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 10px 30px #153b5624;
+}
+.search-select-popup:popover-open { display: flex; flex-direction: column; }
+@supports not selector(:popover-open) {
+  .search-select-popup { display: flex; flex-direction: column; }
+}
+.search-select-search {
+  width: 100%;
+  min-width: 0;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 5px;
+  padding: 9px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--page);
+  color: var(--accent);
+}
+.search-select-search svg { flex-shrink: 0; }
+.search-select-search:focus-within { border-color: var(--accent-line); }
+.search-select-search input {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 400;
+}
+.search-select-search input:focus-visible { outline: none; }
+.search-select-options { min-height: 0; max-height: 220px; margin: 0; padding: 0; overflow: auto; overscroll-behavior: contain; list-style: none; }
+.search-select-options li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 10px;
+  border-radius: 7px;
+  color: var(--brand);
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.search-select-options li.is-active, .search-select-options li:hover { background: var(--accent-soft); }
+.search-select-options li[aria-disabled="true"] { color: var(--muted); cursor: not-allowed; }
+.search-select-options li[aria-disabled="true"]:hover:not(.is-active) { background: transparent; }
+.search-select-option-label { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.search-select-options li svg { flex-shrink: 0; }
+.search-select-empty { padding: 10px; color: var(--muted); font-size: 12px; font-weight: 400; }
+@media (max-width: 650px) {
+  .history-account-filter { display: grid; gap: 6px; flex: 1 1 150px; }
+  .history-account-filter .search-select { width: 100%; }
+  .search-select-search input { font-size: 16px; }
+}
+
+.wallet-form .search-select-search input {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.select-detail {
+  margin-inline-start: auto;
+  min-width: 0;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  overflow-wrap: anywhere;
+}
+.search-select-trigger:has(.select-detail) > span:not(.account-icon) { flex: 1 0 auto; max-width: 50%; }
+}

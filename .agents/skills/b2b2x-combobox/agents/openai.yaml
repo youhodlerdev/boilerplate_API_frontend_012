@@ -1,0 +1,4 @@
+interface:
+  display_name: "B2B2X Combobox"
+  short_description: "Reuse the shared B2B2X combobox in forms and filters"
+  default_prompt: "Use $b2b2x-combobox to build this picker with the shared wallet combobox."

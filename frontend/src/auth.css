@@ -1,0 +1,258 @@
+/* Public wallet routes share the same header, backdrop and page gutters. */
+@layer legacy {
+.auth-shell {
+  min-height: 100svh;
+  background: var(--page);
+}
+
+.auth-shell:has(.login-layout) {
+  position: relative;
+  isolation: isolate;
+  min-height: 100dvh;
+  background-color: var(--brand);
+  background-image: radial-gradient(ellipse 65% 70% at 18% 85%, #00807b38, transparent);
+}
+
+.auth-shell:has(.login-layout)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: repeating-radial-gradient(ellipse 62% 42% at 14% 92%, transparent 0 40px, #8fdfd64d 41px, transparent 42px 46px);
+  mask-image: linear-gradient(165deg, transparent 10%, #0002 36%, #0009 69%, #0006);
+}
+
+.auth-header {
+  display: flex;
+  width: min(100%, 1200px);
+  min-height: 82px;
+  margin-inline: auto;
+  padding: 14px 34px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.auth-header-tools, .brand-site-link { display: flex; align-items: center; }
+.auth-header-tools { gap: 22px; }
+.brand-site-link { justify-content: center; gap: 5px; min-height: 36px; color: var(--brand); font-weight: 600; white-space: nowrap; }
+.brand-site-link svg { color: var(--accent); }
+.brand-site-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.auth-shell:has(.login-layout) .auth-header {
+  --focus-ring: var(--accent-highlight);
+  border-bottom: 0;
+  background: linear-gradient(90deg, transparent, #d4f4f02e 12% 88%, transparent) bottom / 100% 1px no-repeat;
+}
+.auth-shell:has(.login-layout) .brand-site-link {
+  min-height: 40px;
+  gap: 7px;
+  color: var(--brand-foreground);
+}
+.auth-shell:has(.login-layout) .auth-header :is(.brand-site-link svg, .search-select-trigger svg) {
+  color: var(--accent-highlight);
+}
+.auth-shell:has(.login-layout) .auth-header .search-select-trigger {
+  min-height: 40px;
+  border-radius: 100px;
+  border-color: #b7dfdf59;
+  background: #ffffff0b;
+  color: var(--brand-foreground);
+}
+.auth-shell:has(.login-layout) .auth-header .search-select-trigger:is(:hover, [aria-expanded="true"]) {
+  background: #ffffff18;
+  border-color: var(--accent-line);
+}
+
+.auth-shell main { width: min(100%, 1200px); padding: 28px 34px 48px; }
+.auth-shell main > .connection-banner { margin-bottom: 0; }
+
+.login-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
+  gap: clamp(32px, 6vw, 90px);
+  align-items: start;
+  padding-top: clamp(24px, 4vw, 54px);
+}
+
+.login-story {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
+  color: var(--brand-foreground);
+}
+
+.login-story h2 {
+  grid-column: 1;
+  max-width: 13ch;
+  font: 700 clamp(42px, 5.3vw, 76px) / .98 var(--font-display);
+  letter-spacing: -.065em;
+}
+
+.login-story h2 span { display: block; }
+.login-story h2 span + span { color: var(--accent-highlight); }
+.login-story p {
+  grid-column: 1 / -1;
+  max-width: 36ch;
+  margin-top: 18px;
+  color: color-mix(in srgb, var(--brand-foreground) 78%, var(--brand));
+  font-size: clamp(14px, 1.35vw, 17px);
+  line-height: 1.65;
+}
+
+.login-wallet-art {
+  grid-column: 1;
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  height: max(213px, 48cqi);
+  margin-top: 27px;
+}
+.login-wallet-art-card {
+  position: absolute;
+  width: min(58cqi, 280px);
+  height: auto;
+  aspect-ratio: 1.7;
+  padding: 16px;
+  border: 1px solid #a9eee17a;
+  border-radius: 16px;
+  background: linear-gradient(133deg, var(--brand-hover), var(--accent));
+  color: var(--brand-foreground);
+  box-shadow: 0 20px 38px #051c38a0;
+  transform: translate(-12%, 3%) rotate(-11deg);
+}
+.login-wallet-art-card-back {
+  border-color: #c2f5f380;
+  background: linear-gradient(131deg, #84e1d1a6, #d1ffef38);
+  transform: translate(12%, -7%) rotate(12deg);
+}
+.login-wallet-art-symbol {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid #f0ffff54;
+  background: #ffffff1a;
+}
+.login-wallet-art-brand { position: absolute; left: 16px; bottom: 13px; font: 700 21px / 1 var(--font-display); }
+.login-wallet-art-contactless {
+  position: absolute;
+  top: 23%;
+  right: 9%;
+  width: 19px;
+  height: 24px;
+  border-right: 2px solid #cafff0a0;
+  border-radius: 50%;
+}
+.login-wallet-art-contactless::before, .login-wallet-art-contactless::after {
+  position: absolute;
+  top: 12%;
+  right: 22%;
+  height: 76%;
+  width: 76%;
+  content: "";
+  border-right: inherit;
+  border-radius: inherit;
+}
+.login-wallet-art-contactless::after { top: 24%; right: 44%; height: 52%; width: 52%; }
+
+.login-card {
+  min-width: 0;
+  padding: clamp(21px, 3.6vw, 40px);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow: 0 18px 50px -25px color-mix(in srgb, var(--brand) 23%, transparent);
+}
+.login-heading { margin-bottom: 25px; }
+.login-environment {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  margin-bottom: 13px;
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--brand);
+  font-size: 11px;
+  font-weight: 650;
+}
+.login-heading h1 {
+  color: var(--brand);
+  font: 700 clamp(25px, 3vw, 34px) / 1.15 var(--font-display);
+  letter-spacing: -.04em;
+}
+.login-description { max-width: 42ch; margin-top: 8px; color: var(--muted); line-height: 1.55; }
+.login-fields { display: grid; gap: 16px; }
+.login-fields label { display: grid; gap: 7px; min-width: 0; color: var(--ink); font-size: 13px; font-weight: 600; }
+.login-fields input {
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--page);
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 400;
+}
+.login-fields .field-error { margin-top: -1px; }
+.login-fields input:hover:enabled { border-color: var(--accent-line); }
+.login-fields input::placeholder { color: var(--muted); }
+.login-fields input:focus-visible { border-color: var(--focus-ring); outline: 2px solid transparent; box-shadow: 0 0 0 4px color-mix(in srgb, var(--focus-ring) 15%, transparent); }
+.login-fields input[aria-invalid="true"]:focus-visible { box-shadow: 0 0 0 4px #b3443826; }
+.login-fields input:disabled { background: var(--surface-soft); }
+.login-fields .password-control button { inset: 2px 2px 2px auto; border-radius: 8px; }
+.login-form .login-submit {
+  position: relative;
+  width: 100%;
+  min-height: 50px;
+  margin-top: 21px;
+  padding-inline: 40px;
+  border-radius: 10px;
+  background: var(--brand);
+  color: var(--brand-foreground);
+  font-size: 14px;
+  font-weight: 650;
+}
+.login-form .login-submit:enabled:hover { background: var(--brand-hover); }
+.login-submit > svg { position: absolute; inset-inline-end: 16px; }
+.login-disabled { margin-top: 12px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.login-links {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  margin-top: 21px;
+  padding-top: 17px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.login-switch, .login-help { display: inline-flex; gap: 6px; align-items: center; }
+.login-switch { color: var(--accent); font-weight: 650; }
+.login-help { color: var(--muted); }
+.login-links a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 760px) {
+  .auth-header { min-height: 69px; padding-inline: 20px; }
+  .auth-header-tools { gap: 12px; }
+  .auth-shell main { max-width: 560px; padding: 20px 18px 35px; }
+  .login-layout { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 20px; }
+  .login-story { display: none; }
+}
+
+@media (max-width: 420px) {
+  .auth-header { padding-inline: 15px; gap: 10px; }
+  .auth-header .brand { gap: 6px; }
+  .auth-header .brand-name { font-size: 20px; }
+  .brand-site-link { min-width: 28px; font-size: 0; margin-inline: -3px; }
+  .brand-site-link svg { width: 19px; height: 19px; }
+  .auth-shell:has(.login-layout) .auth-header .search-select-trigger { padding-inline: 10px; gap: 6px; }
+  .auth-shell:has(.login-layout) .auth-header .search-select-trigger > svg:first-child { display: none; }
+}
+}

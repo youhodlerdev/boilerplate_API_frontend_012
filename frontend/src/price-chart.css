@@ -1,0 +1,155 @@
+/* Legacy screen CSS: below Tailwind utilities, see index.css. */
+@layer legacy {
+.price-chart {
+  --chart-up: #23845a;
+  --chart-down: #c2463d;
+  --chart-flat: #6a7c6e;
+  display: grid;
+  gap: 14px;
+  padding: clamp(18px, 2.2vw, 26px);
+}
+.price-chart-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px 20px;
+}
+.price-chart-quote { display: grid; gap: 4px; min-width: 0; }
+.price-chart-quote h2 { color: #526952; font-size: 13px; font-weight: 550; }
+.price-chart-value {
+  color: #1d382e;
+  font-size: clamp(28px, 3.4vw, 38px);
+  font-weight: 700;
+  letter-spacing: -.035em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.price-chart-change {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-height: 22px;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.price-chart-change.up { color: var(--chart-up); }
+.price-chart-change.down { color: var(--chart-down); }
+.price-chart-change.flat { color: var(--chart-flat); }
+.price-chart-when { color: #75867a; font-weight: 500; }
+.price-chart-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; }
+.price-chart-modes { display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px; background: #f1f5ec; }
+.price-chart-modes button {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 32px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #4c654f;
+  transition: background .15s, color .15s;
+}
+.price-chart-modes button:hover { background: #e4ecdc; }
+.price-chart-modes button[aria-pressed="true"] { background: #fff; color: var(--brand); box-shadow: 0 1px 3px #213a2d26; }
+.price-chart-ohlc { display: flex; flex-wrap: wrap; gap: 4px 12px; min-height: 18px; margin: 2px 0 0; font-size: 12px; font-variant-numeric: tabular-nums; }
+/* Without candles the row stays in the layout, invisible, so the chart keeps its position. */
+.price-chart-ohlc[hidden] { display: flex; visibility: hidden; }
+.price-chart-ohlc div { display: flex; gap: 4px; }
+.price-chart-ohlc dt { color: #849383; font-weight: 600; }
+.price-chart-ohlc dd { margin: 0; color: #2c4639; font-weight: 600; }
+.price-chart-candles line { stroke-width: 1.2; }
+.price-chart-candles .up line { stroke: var(--chart-up); }
+.price-chart-candles .up rect { fill: var(--chart-up); }
+.price-chart-candles .down line { stroke: var(--chart-down); }
+.price-chart-candles .down rect { fill: var(--chart-down); }
+.price-chart-periods {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: #f1f5ec;
+}
+.price-chart-periods button {
+  min-width: 44px;
+  min-height: 32px;
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #4c654f;
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: .02em;
+  transition: background .15s, color .15s;
+}
+.price-chart-periods button:hover { background: #e4ecdc; }
+.price-chart-periods button[aria-pressed="true"] { background: var(--brand); color: #fff; }
+.price-chart-frame {
+  --chart-color: var(--chart-flat);
+  position: relative;
+  height: 240px;
+  margin-inline: -4px;
+  border-radius: 12px;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+.price-chart-frame.up { --chart-color: var(--chart-up); }
+.price-chart-frame.down { --chart-color: var(--chart-down); }
+.price-chart-frame:focus-visible { outline: 2px solid #557649; outline-offset: 4px; }
+.price-chart-frame svg { display: block; overflow: visible; }
+.price-chart-line { fill: none; stroke: var(--chart-color); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.price-chart-area { stroke: none; }
+.price-chart-fill-start { stop-color: var(--chart-color); stop-opacity: .18; }
+.price-chart-fill-end { stop-color: var(--chart-color); stop-opacity: 0; }
+.price-chart-baseline { stroke: #c9d3c4; stroke-width: 1; stroke-dasharray: 3 5; }
+.price-chart-cursor { stroke: #9fb19a; stroke-width: 1; }
+.price-chart-dot { fill: #fff; stroke: var(--chart-color); stroke-width: 2.5; }
+.price-chart-dot.live { fill: var(--chart-color); stroke: #fff; stroke-width: 2; }
+.price-chart-state {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  height: 100%;
+  border: 1px dashed #d5dfd0;
+  border-radius: 12px;
+  color: #6a7c6e;
+  font-size: 13px;
+}
+.price-chart-skeleton {
+  height: 100%;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #f0f6f8 25%, #e5eef2 50%, #f0f6f8 75%) 0 0 / 200% 100%;
+  animation: price-chart-shimmer 1.4s ease-in-out infinite;
+}
+@keyframes price-chart-shimmer { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .price-chart-skeleton { animation: none; } }
+.price-chart-axis {
+  display: flex;
+  justify-content: space-between;
+  margin-top: -6px;
+  color: #849383;
+  font-size: 11px;
+}
+.price-chart-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding-top: 14px;
+  border-top: 1px solid #edf0e8;
+}
+.price-chart-stats dt { color: #6a7c6e; font-size: 12px; }
+.price-chart-stats dd { margin: 3px 0 0; color: #1f3a30; font-size: 15px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.price-chart-note { margin: -4px 0 0; color: #849383; font-size: 12px; }
+@media (max-width: 680px) {
+  .price-chart-controls { width: 100%; justify-content: space-between; flex-wrap: nowrap; }
+  .price-chart-periods { flex: 1; justify-content: space-between; }
+  .price-chart-periods button { flex: 1; min-width: 0; }
+  .price-chart-frame { height: 200px; }
+  .price-chart-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+}

@@ -1,0 +1,42 @@
+/* Legacy screen CSS: below Tailwind utilities, see index.css. */
+@layer legacy {
+input[aria-invalid="true"],
+select[aria-invalid="true"],
+textarea[aria-invalid="true"] {
+  border-color: #b34438 !important;
+}
+input[aria-invalid="true"]:focus,
+select[aria-invalid="true"]:focus {
+  outline-color: #b34438;
+}
+.field-error {
+  display: block;
+  color: #a13227;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+  margin-top: 6px;
+}
+
+.field-hint {
+  display: block;
+  color: #5d7165;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+label > .field-hint { margin-top: -1px; }
+
+.password-field { display: grid; gap: 7px; min-width: 0; }
+.password-control { position: relative; }
+.password-control input[data-password] { width: 100%; padding-inline-end: 48px; }
+.password-control button {
+  position: absolute; inset: 1px 1px 1px auto; width: 44px;
+  display: grid; place-items: center; border-radius: 8px; color: #53695c;
+}
+.password-control button:hover, .password-control button[aria-pressed="true"] { color: var(--brand); background: var(--surface-soft); }
+.password-control button:focus-visible { outline-offset: -3px; }
+.password-field .field-error { margin: 0; }
+.password-field .field-hint { margin-top: -1px; }
+.profile-security-form .password-field { width: min(100%, 360px); }
+}

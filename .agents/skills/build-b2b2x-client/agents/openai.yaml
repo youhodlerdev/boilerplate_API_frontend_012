@@ -1,0 +1,4 @@
+interface:
+  display_name: "Build B2B2X Client"
+  short_description: "Build a client app using public B2B2X APIs"
+  default_prompt: "Use $build-b2b2x-client to build a branded client app from my integration pack."

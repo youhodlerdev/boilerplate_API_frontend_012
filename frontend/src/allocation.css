@@ -1,0 +1,108 @@
+/* Ring and legend work together: hovering a slice or a row highlights both and fills the centre. */
+.allocation-ring.is-funded { position: relative; display: block; background: none; box-shadow: none; container-type: inline-size; }
+.allocation-ring svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.allocation-track { fill: none; stroke: #e8efe4; stroke-width: 14; }
+.allocation-segment {
+  fill: none;
+  stroke-width: 14;
+  cursor: pointer;
+  transition: stroke-width .15s, opacity .15s;
+}
+.allocation-segment.is-active { stroke-width: 19; }
+.allocation-segment.is-dim { opacity: .35; }
+.allocation-center {
+  position: absolute;
+  inset: 22%;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1px;
+  border-radius: 50%;
+  color: #54765f;
+  text-align: center;
+  pointer-events: none;
+}
+.allocation-ring:not(.is-funded) .allocation-center { position: static; width: 73%; aspect-ratio: 1; background: #f8fbf5; }
+.allocation-center span { max-width: 100%; overflow: hidden; color: #6a7c6e; font-size: max(10px, 7.5cqi); white-space: nowrap; text-overflow: ellipsis; }
+.allocation-center strong { max-width: 100%; color: #1f3a30; font-size: max(12px, 10.5cqi); white-space: nowrap; font-weight: 650; letter-spacing: -.02em; line-height: 1.15; font-variant-numeric: tabular-nums; }
+@container (max-width: 100px) { .allocation-center span { display: none; } }
+.allocation-row {
+  margin-inline: -8px;
+  padding-inline: 8px !important;
+  border-radius: 9px;
+  transition: background .15s, opacity .15s;
+}
+.allocation-row.is-active { background: #f1f6ec; }
+.allocation-row.is-dim { opacity: .55; }
+.allocation-row:focus-visible { outline: 2px solid #557649; outline-offset: 1px; }
+/* The value card while a slice is explored: the slice's total and what it holds. */
+.allocation-breakdown {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  margin-top: 10px;
+  animation: allocation-breakdown-in .14s ease-out;
+}
+@keyframes allocation-breakdown-in { from { opacity: 0; transform: translateY(3px); } }
+@media (prefers-reduced-motion: reduce) { .allocation-breakdown { animation: none; } }
+.allocation-breakdown-title { display: flex; align-items: center; gap: 8px; margin: 0; color: #2c4639; font-size: 14px; font-weight: 600; }
+.allocation-breakdown-share { padding: 1px 8px; border-radius: 999px; background: #e6efdf; color: #2f5a43; font-size: 12px; font-variant-numeric: tabular-nums; }
+.allocation-breakdown-value {
+  margin: 2px 0 10px;
+  color: #1d382e;
+  font-size: clamp(26px, 2.6vw, 40px);
+  font-weight: 550;
+  letter-spacing: -.03em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.allocation-breakdown ul { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.allocation-breakdown li {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  padding: 2px 0;
+  border-top: 1px solid #e3eadf;
+  font-variant-numeric: tabular-nums;
+}
+.allocation-breakdown-asset { display: grid; min-width: 0; gap: 1px; }
+.allocation-breakdown-asset b { color: #1f3a30; font-size: 13px; font-weight: 600; }
+.allocation-breakdown-asset small { overflow: hidden; color: #6a7c6e; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+.allocation-breakdown-member-share { color: #6a7c6e; font-size: 12px; }
+.allocation-breakdown li strong { color: #1f3a30; font-size: 13px; font-weight: 600; text-align: end; }
+.allocation-breakdown-more { margin: 6px 0 0; color: #6a7c6e; font-size: 12px; }
+/* Before funds arrive the ring keeps its striped placeholder with the pie icon. */
+.allocation-ring:not(.is-funded) svg { display: none; }
+
+/* Chart ↔ details link: the kept row and the details card both show the slice colour in their dot. */
+.allocation-row { position: relative; cursor: pointer; }
+.allocation-row.is-pinned { background: #eaf2e4; }
+/* The kept row rings its dot in the slice colour. */
+.allocation-row.is-pinned .overview-dot { box-shadow: 0 0 0 2px #eaf2e4, 0 0 0 3.5px var(--slice); }
+.allocation-breakdown-footer { display: flex; justify-content: center; margin-top: auto; padding-top: 12px; }
+/* A preview keeps the footer's space, so the card does not change height between preview and kept slice. */
+.allocation-breakdown-footer[hidden] { display: flex; visibility: hidden; }
+.allocation-breakdown-return {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid #d9e4d5;
+  border-radius: 24px;
+  background: #fff;
+  color: #2f5a43;
+  font-size: 13px;
+  font-weight: 600;
+}
+.allocation-breakdown-return:hover { background: #eef4ea; }
+.allocation-breakdown-return:focus-visible { outline: 2px solid #557649; outline-offset: 2px; }
+.allocation-hint { margin: -14px 0 18px; color: #6a7c6e; font-size: 12px; }
+/* Overview value card: the slice title shares the chart card's heading row, Refresh sits at its end. */
+.overview-value-card .allocation-breakdown { margin-top: 0; }
+.overview-value-card .allocation-breakdown-title { min-height: var(--portfolio-head-row); padding-inline-end: 52px; }
